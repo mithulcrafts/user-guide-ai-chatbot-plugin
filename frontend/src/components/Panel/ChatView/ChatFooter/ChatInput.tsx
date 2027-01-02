@@ -19,6 +19,14 @@ export default function ChatInput({
     }
   };
 
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLTextAreaElement>) => {
+    if (event.key !== "Enter" || event.shiftKey || event.nativeEvent.isComposing) {
+      return;
+    }
+    event.preventDefault();
+    event.currentTarget.form?.requestSubmit();
+  };
+
   return (
     <Box
       component="form"
@@ -32,9 +40,12 @@ export default function ChatInput({
       <Box sx={{ display: "flex", gap: 1, alignItems: "center" }}>
         <TextField
           title="Chat Input"
+          multiline
+          maxRows={5}
           slotProps={{
             htmlInput: {
               "data-cy": "chat-input",
+              onKeyDown: handleKeyDown,
             },
           }}
           fullWidth
